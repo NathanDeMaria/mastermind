@@ -1,0 +1,9 @@
+# Secrets and spoilers
+.env
+config.local.js
+
+# Saved game and webhook log
+data/
+
+node_modules/
+.DS_Store

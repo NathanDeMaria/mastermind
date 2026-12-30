@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Puzzle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app" hidden>
+    <section class="rail-top">
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+    </section>
+    <section id="board" aria-label="Puzzle board"></section>
+    <section class="rail-bottom">
+      <p id="message" role="status"></p>
+      <div id="play">
+        <div id="mistakes">
+          <span id="mistakes-label"></span>
+          <span id="pegs" role="img"></span>
+        </div>
+        <div class="buttons">
+          <button id="submit" class="primary" type="button">Submit</button>
+          <button id="shuffle" type="button">Shuffle</button>
+          <button id="deselect" type="button">Deselect All</button>
+        </div>
+      </div>
+      <button id="retry" class="primary" type="button" hidden></button>
+    </section>
+  </main>
+  <p id="offline" role="alert" hidden>Reconnecting…</p>
+  <noscript>This puzzle needs JavaScript.</noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

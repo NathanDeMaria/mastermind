@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/host.css">
+</head>
+<body>
+  <form id="login" hidden>
+    <h1>Host page</h1>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+    <button class="primary">Unlock</button>
+    <p id="login-error" role="alert"></p>
+  </form>
+
+  <main id="panel" hidden>
+    <header><h1>Host page</h1><button id="logout" type="button">Lock</button></header>
+    <p id="offline" class="alert" role="alert" hidden>Can’t reach the game server. What you see below may be out of date.</p>
+    <section id="alerts" class="alert" role="alert" hidden>
+      <ul id="alert-list"></ul>
+      <button id="dismiss" type="button">Dismiss</button>
+    </section>
+    <section>
+      <h2 id="status"></h2>
+      <dl id="facts"></dl>
+    </section>
+    <section class="actions">
+      <button id="reset" type="button">Reset Game</button>
+      <button id="life" type="button">Give an Extra Life</button>
+      <button id="trigger" type="button">Trigger Solve Action Manually</button>
+      <button id="test" type="button">Test Webhook</button>
+      <p id="result" role="status"></p>
+    </section>
+    <section><h2>Guesses this attempt</h2><ol id="guesses"></ol></section>
+    <section><h2>Webhook log</h2><ul id="log"></ul>
+      <p class="note">Home Assistant replies 200 even if the webhook ID is wrong. “Accepted” means it answered, so check that the room changed too.</p>
+    </section>
+  </main>
+
+  <dialog id="confirm">
+    <p id="confirm-text"></p>
+    <form method="dialog"><button value="no">Cancel</button><button id="confirm-yes" class="primary" value="yes"></button></form>
+  </dialog>
+  <script type="module" src="/host.js"></script>
+</body>
+</html>

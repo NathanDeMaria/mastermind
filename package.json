@@ -1,0 +1,13 @@
+{
+  "name": "mastermind",
+  "version": "1.0.0",
+  "description": "A Connections-style escape room puzzle that triggers Home Assistant when solved",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node src/main.js",
+    "mock": "node tools/mock-webhook.js",
+    "test": "node --test test/*.test.js"
+  }
+}
