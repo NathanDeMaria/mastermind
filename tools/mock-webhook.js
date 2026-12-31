@@ -27,7 +27,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     process.exit(1);
   }
   const port = Number(process.env.MOCK_PORT ?? 4000);
-  createMock({ mode, print: console.log }).listen(port, '127.0.0.1', () => {
-    console.log(`Practice webhook on http://127.0.0.1:${port} (mode: ${mode}). Waiting for calls...`);
+  const host = process.env.MOCK_HOST ?? '127.0.0.1';
+  createMock({ mode, print: console.log }).listen(port, host, () => {
+    console.log(`Practice webhook on http://${host}:${port} (mode: ${mode}). Waiting for calls...`);
   });
 }

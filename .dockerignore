@@ -1,0 +1,7 @@
+# Only the game itself goes in the image. No secrets, no answers, no saves.
+*
+!package.json
+!config.js
+!src
+!public
+!tools

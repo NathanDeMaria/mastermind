@@ -18,7 +18,7 @@ try {
   process.loadEnvFile(join(root, '.env'));
 } catch (err) {
   if (err.code !== 'ENOENT') stop('Could not read .env:', [err.message]);
-  if (!process.env.HOST_PIN) stop('There is no .env file yet.', ['Copy .env.example to .env, then set HOST_PIN in it.']);
+  if (process.env.HOST_PIN === undefined) stop('There is no .env file yet.', ['Copy .env.example to .env, then set HOST_PIN in it.']);
 }
 
 const { file, config: raw } = await loadConfigFile(root)
@@ -33,11 +33,14 @@ server.on('error', (err) => stop('Could not start the server:', [
   err.code === 'EADDRINUSE' ? `Port ${secrets.port} is in use. Is the game already running? If not, change PORT in .env.` : err.message,
 ]));
 server.listen(Number(secrets.port), () => {
-  const addresses = Object.values(networkInterfaces()).flat()
+  // A container can't see the address that phones use.
+  const inDocker = Boolean(process.env.IN_DOCKER);
+  const port = process.env.PUBLIC_PORT || secrets.port;
+  const addresses = inDocker ? ['<this server\'s IP address>'] : Object.values(networkInterfaces()).flat()
     .filter((a) => a.family === 'IPv4' && !a.internal).map((a) => a.address);
   console.log(`\nMastermind is running (puzzle from ${file}).`);
   for (const a of addresses.length ? addresses : ['localhost']) {
-    console.log(`  Players: http://${a}:${secrets.port}\n  Admin:   http://${a}:${secrets.port}/admin`);
+    console.log(`  Players: http://${a}:${port}\n  Admin:   http://${a}:${port}/admin`);
   }
   console.log(`  Solve webhook goes to ${redactUrl(secrets.solveUrl)}\n`);
 });

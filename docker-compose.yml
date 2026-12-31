@@ -1,0 +1,37 @@
+services:
+  game:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file: .env
+    environment:
+      PORT: "3000" # inside the container; PORT in .env sets the outside one
+      PUBLIC_PORT: "${PORT:-3000}"
+    volumes:
+      - data:/app/data
+      # Your puzzle. Read when the game starts, so editing it needs a restart, not a rebuild.
+      - type: bind
+        source: ./config.local.js
+        target: /app/config.local.js
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Practice webhook: docker compose --profile practice up -d
+  mock:
+    profiles: [practice]
+    build: .
+    init: true
+    command: ["node", "tools/mock-webhook.js", "${MOCK_MODE:-ok}"]
+    environment:
+      MOCK_HOST: "0.0.0.0" # reachable by the game container only; no port is published
+    healthcheck:
+      disable: true
+
+volumes:
+  data:

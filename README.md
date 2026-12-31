@@ -148,7 +148,46 @@ Five wrong PINs lock that device out for a minute.
 - **Home network only.** Traffic isn't encrypted, so don't open the port to the
   internet.
 
-## Keep it running
+## Run it in Docker
+
+Good for a home server: it starts on boot and restarts itself if it crashes.
+
+```sh
+cp .env.example .env            # then set HOST_PIN and the webhook addresses
+cp config.js config.local.js    # then put your puzzle in config.local.js
+docker compose up -d --build
+docker compose logs -f game     # check that it started
+```
+
+Then open `http://<server IP>:3000` on a phone, or `/admin` on yours. To use
+another port, change `PORT` in `.env`.
+
+| To do this | Run |
+| --- | --- |
+| Apply changes to `config.local.js` | `docker compose restart game` |
+| Apply changes to `.env` | `docker compose up -d` |
+| Update to the latest version | `git pull && docker compose up -d --build` |
+| Stop it | `docker compose down` (adding `-v` also deletes the saved game) |
+| See every webhook attempt | `docker compose exec game cat data/webhook.log` |
+
+**Practice first:** set these in `.env`, then run
+`docker compose --profile practice up -d --build`. Calls show up in
+`docker compose logs -f mock`.
+
+```sh
+SOLVE_WEBHOOK_URL=http://mock:4000/solve
+TEST_WEBHOOK_URL=http://mock:4000/test
+```
+
+**Webhook addresses:** inside a container, `localhost` means the container
+itself, and names ending in `.local` usually don't work. Use Home Assistant's
+IP address, even if it runs on the same server.
+
+**Docker Desktop (Mac or Windows):** every phone can look like the same device to
+the game, so five wrong PINs from anyone may lock you out of `/admin` for a
+minute. Log in before players arrive.
+
+## Keep it running without Docker
 
 **Mac:** `caffeinate -is npm start` stops the Mac from sleeping. Keep it plugged
 in with the lid open.
@@ -181,6 +220,7 @@ Then run `sudo systemctl enable --now mastermind`. To see the log, run
 - [ ] `.env` points at Home Assistant, not the practice webhook (the host page
       shows where it goes)
 - [ ] The game started with "puzzle from config.local.js"
+- [ ] In Docker: `docker compose ps` says the game is "healthy"
 - [ ] The computer is plugged in and won't sleep
 - [ ] Pressed **Trigger Solve Action Manually** and saw the room change
 - [ ] Put the room back to its starting state
